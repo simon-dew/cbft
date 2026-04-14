@@ -478,8 +478,7 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Request Body
+              $ref: "#/components/schemas/Document"
             example:
               $ref: 'examples/g-api-stats-index-name-analyzeDoc-body.json'
       responses:
@@ -583,10 +582,7 @@ paths:
                 externalValue: 'examples/p-api-index-name-query-options.json'
               hybrid:
                 summary: Hybrid Query
-                description: |-
-                  This request searches for a specified normalized color vector in `colorvect_dot`, but uses regular query parameters to limit the `brightness` value of the returned color to the range of `70-80`.
-
-                  For more information about vector searches, see [Vector Search Using Search Vector Indexes](../vector-search/vector-search.html).
+                description: This request searches for a specified normalized color vector in `colorvect_dot`, but uses regular query parameters to limit the `brightness` value of the returned color to the range of `70-80`.
                 externalValue: 'examples/p-api-index-name-query-hybrid.json'
       responses:
         '200':
@@ -970,6 +966,11 @@ components:
           $ref: "#/components/schemas/CommonIndexName"
         uuid:
           $ref: "#/components/schemas/CommonIndexUUID"
+
+    Document:
+      type: object
+      additionalProperties:
+        description: Any valid JSON value.
 
     DocumentAnalysis:
       type: object
