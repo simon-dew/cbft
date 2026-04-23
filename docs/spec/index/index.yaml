@@ -154,6 +154,8 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/IndexDefinition'
+            example:
+              $ref: 'examples/simple-search-index-payload.json'
       responses:
         '200':
           description: A JSON object indicating the status of the operation.
@@ -221,6 +223,8 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/IndexDefinition'
+            example:
+              $ref: 'examples/simple-search-index-payload.json'
       responses:
         '200':
           description: A JSON object indicating the status of the operation.
@@ -569,21 +573,6 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/QueryRequest'
-            examples:
-              regular:
-                summary: Regular Query
-                description: This request searches for the text `a sample query` in the documents included in the Search index.
-                externalValue: 'examples/p-api-index-name-query-regular.json'
-              options:
-                summary: Query with Options
-                description: |-
-                  This request uses from/size for results paging, with `ctl` for a timeout and the `"at_plus"` consistency level.
-                  On consistency, the index must have incorporated at least mutation sequence-number 123 for partition (vbucket) 0 and mutation sequence-number 234 for partition (vbucket) 1, where vbucket 1 should have a `vbucketUUID` of `a0b1c2`.
-                externalValue: 'examples/p-api-index-name-query-options.json'
-              hybrid:
-                summary: Hybrid Query
-                description: This request searches for a specified normalized color vector in `colorvect_dot`, but uses regular query parameters to limit the `brightness` value of the returned color to the range of `70-80`.
-                externalValue: 'examples/p-api-index-name-query-hybrid.json'
       responses:
         '200':
           description: |-
@@ -619,6 +608,22 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/QueryRequest'
+            examples:
+              regular:
+                summary: Regular Query
+                description: This request searches for the text `a sample query` in the documents included in the Search index.
+                externalValue: 'examples/p-api-index-name-query-regular.json'
+              options:
+                summary: Query with Options
+                description: |-
+                  This request uses from/size for results paging, with `ctl` for a timeout and the `"at_plus"` consistency level.
+
+                  On consistency, the index must have incorporated at least mutation sequence-number 123 for partition (vbucket) 0 and mutation sequence-number 234 for partition (vbucket) 1, where vbucket 1 should have a `vbucketUUID` of `a0b1c2`.
+                externalValue: 'examples/p-api-index-name-query-options.json'
+              hybrid:
+                summary: Hybrid Query
+                description: This request searches for a specified normalized color vector in `colorvect_dot`, but uses regular query parameters to limit the `brightness` value of the returned color to the range of `70-80`.
+                externalValue: 'examples/p-api-index-name-query-hybrid.json'
       responses:
         '200':
           description: |-
@@ -1063,6 +1068,7 @@ components:
           $ref: '#/components/schemas/IndexDefinitionPlanParams'
         prevIndexUUID:
           type: string
+          format: UUID
           writeOnly: true
           description: |-
             The UUID of the previous index.
@@ -1176,6 +1182,8 @@ components:
           description: An array of strings that specify the collections where you want to run the query.
           items:
             type: string
+      example:
+        $ref: 'examples/run-search-payload.json'
 
     QueryResponse:
       type: object
@@ -1188,6 +1196,8 @@ components:
           description: The results of the Search query.
           items:
             type: object
+      example:
+        $ref: 'examples/run-search-response.json'
 
     MgmtResponse:
       type: object
@@ -1210,6 +1220,7 @@ components:
       type: string
       title: Status
       description: The status of the operation.
+      example: ok
 
     CommonIndexName:
       type: string
@@ -1231,10 +1242,15 @@ components:
       description: |-
         The type of the Search index.
         For more information, see [Initial Settings](../search/search-index-params.html#initial).
+      enum:
+        - fulltext-index
+        - fulltext-alias
 
     CommonIndexUUID:
       type: string
+      format: UUID
       title: Index UUID
+      readOnly: true
       description: |-
         The UUID of the Search index.
         For more information, see [Initial Settings](../search/search-index-params.html#initial).
@@ -1263,6 +1279,8 @@ components:
     CommonSourceUUID:
       type: string
       title: Source UUID
+      format: UUID
+      readOnly: true
       description: |-
         The UUID of the bucket where the Search index is stored.
         For more information, see [Initial Settings](../search/search-index-params.html#initial).
