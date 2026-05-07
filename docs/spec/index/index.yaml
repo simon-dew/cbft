@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Couchbase Search Index Management and Monitoring API
   description: |-
-    The Search Indexing REST API is provided by the Search service.
+    The Search Indexing REST API is provided by the Search Service.
     This API enables you to manage and monitor your Search indexes.
   version: '7.6'
 
@@ -401,7 +401,7 @@ paths:
       description: |-
         Returns indexing and data-related metrics, timings, counters, and detailed partition information for all Search indexes, from the node running the Search Service.
 
-        This endpoint returns statistics provided by the Search service.
+        This endpoint returns statistics provided by the Search Service.
         For additional statistics, see [Get Query, Mutation, and Partition Statistics for the Search Service](../fts-rest-stats/index.html#g-api-nsstats).
       tags:
         - Monitoring
@@ -424,7 +424,7 @@ paths:
       description: |-
         Returns indexing and data-related metrics, timings, counters, and detailed partition information for the Search index specified in the endpoint URL.
 
-        This endpoint returns statistics provided by the Search service.
+        This endpoint returns statistics provided by the Search Service.
         For additional statistics, see [Get Query, Mutation, and Partition Statistics for an Index](../fts-rest-stats/index.html#g-api-nsstats-index-name).
       tags:
         - Monitoring
@@ -618,7 +618,7 @@ paths:
                 description: |-
                   This request uses from/size for results paging, with `ctl` for a timeout and the `"at_plus"` consistency level.
 
-                  On consistency, the index must have incorporated at least mutation sequence-number 123 for partition (vbucket) 0 and mutation sequence-number 234 for partition (vbucket) 1, where vbucket 1 should have a `vbucketUUID` of `a0b1c2`.
+                  On consistency, the index must have incorporated at least mutation sequence-number 123 for partition (vBucket) 0 and mutation sequence-number 234 for partition (vBucket) 1, where vBucket 1 should have a `vbucketUUID` of `a0b1c2`.
                 externalValue: 'examples/p-api-index-name-query-options.json'
               hybrid:
                 summary: Hybrid Query
@@ -1072,7 +1072,7 @@ components:
           writeOnly: true
           description: |-
             The UUID of the previous index.
-            Intended for clients that want to check that they are not overwriting the Search index definition updates of concurrent clients.
+            Intended for clients that want to check that they're not overwriting the Search index definition updates of concurrent clients.
         uuid:
           $ref: '#/components/schemas/CommonIndexUUID'
       required:

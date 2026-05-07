@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Couchbase Search Node API
   description: |-
-    The Search Node Configuration REST API is provided by the Search service.
+    The Search Node Configuration REST API is provided by the Search Service.
     This API enables you to manage and monitor your Search nodes.
   version: '7.6'
 
@@ -279,7 +279,7 @@ components:
           $ref: '#/components/schemas/clusterConfigIndexes'
         indexDefsCAS:
           type: integer
-          description: Search index definition concurrency (compare and swap) value.
+          description: Search index definition concurrency (Compare and Swap) value.
         indexDefsErr:
           type: string
           description: Search index definition error.
@@ -288,7 +288,7 @@ components:
           $ref: '#/components/schemas/clusterConfigNodesKnown'
         nodeDefsKnownCAS:
           type: integer
-          description: Known node definition concurrency (compare and swap) value.
+          description: Known node definition concurrency (Compare and Swap) value.
         nodeDefsKnownErr:
           type: string
           description: Known node definition error.
@@ -297,7 +297,7 @@ components:
           $ref: '#/components/schemas/clusterConfigNodesWanted'
         nodeDefsWantedCAS:
           type: integer
-          description: Wanted node definition concurrency (compare and swap) value.
+          description: Wanted node definition concurrency (Compare and Swap) value.
         nodeDefsWantedErr:
           type: string
           description: Wanted node definition error.
@@ -306,7 +306,7 @@ components:
           $ref: '#/components/schemas/clusterConfigPlan'
         planPIndexesCAS:
           type: integer
-          description: Search index partition concurrency (compare and swap) value.
+          description: Search index partition concurrency (Compare and Swap) value.
         planPIndexesErr:
           type: string
           description: Search index partition error.
