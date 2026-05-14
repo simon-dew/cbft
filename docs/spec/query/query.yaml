@@ -67,7 +67,7 @@ paths:
       x-codeSamples:
         - lang: Shell
           label: All
-          description: Find all active queries across the Search cluster.
+          description: Find all active queries across all nodes in the cluster running the Search Service.
           source:
             $ref: 'examples/api-query-all.sh'
         - lang: Shell
@@ -87,7 +87,7 @@ paths:
               examples:
                 all:
                   summary: All active node queries
-                  description: All active queries across the Search cluster.
+                  description: All active queries across all nodes in the cluster running the Search Service.
                   externalValue: 'examples/api-query-all.json'
                 filtered:
                   summary: All active node queries (filtered)
